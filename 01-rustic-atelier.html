@@ -8,354 +8,208 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --brown: #8B4513;
-    --sienna: #A0522D;
-    --peru: #CD853F;
-    --dark: #3E2723;
-    --cream: #FDF5E6;
-    --paper: #F5EBDC;
-    --text: #2C1810;
-    --muted: #6D4C41;
-  }
-  body {
-    font-family: 'Lato', sans-serif;
-    color: var(--text);
-    background: var(--cream);
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(139,69,19,0.04) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(160,82,45,0.05) 0%, transparent 50%);
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 400; color: var(--dark); letter-spacing: 0.01em; }
-  .italic { font-family: 'Cormorant Garamond', serif; font-style: italic; }
-
-  /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(253,245,230,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(139,69,19,0.1); }
-  .logo { display: flex; align-items: center; }
-  .logo img { height: 56px; width: auto; display: block; }
-  .nav-links { display: flex; gap: 40px; list-style: none; }
-  .nav-links a { text-decoration: none; color: var(--text); font-size: 13px; text-transform: uppercase; letter-spacing: 0.15em; transition: color 0.3s; }
-  .nav-links a:hover { color: var(--brown); }
-  .lang-switch { display: flex; gap: 8px; font-size: 12px; }
-  .lang-switch span { padding: 4px 8px; cursor: pointer; opacity: 0.6; }
-  .lang-switch span.active { opacity: 1; border-bottom: 1px solid var(--brown); color: var(--brown); }
-
-  /* HERO */
-  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: 120px 60px 60px; gap: 60px; position: relative; }
-  .hero::before { content: ''; position: absolute; top: 50%; left: 50%; width: 600px; height: 600px; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(205,133,63,0.15), transparent 70%); z-index: 0; }
-  .hero-content { position: relative; z-index: 2; }
-  .hero-tag { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brown); font-size: 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
-  .hero-tag::before { content: ''; width: 48px; height: 1px; background: var(--brown); }
-  .hero h1 { font-size: clamp(48px, 6vw, 84px); line-height: 1; margin-bottom: 32px; font-weight: 400; }
-  .hero h1 .accent { font-style: italic; color: var(--brown); font-family: 'Cormorant Garamond', serif; font-weight: 300; }
-  .hero-sub { font-size: 17px; color: var(--muted); margin-bottom: 40px; max-width: 480px; }
-  .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--dark); color: var(--cream); padding: 18px 40px; border: none; font-family: 'Lato', sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
-  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
-  .btn-secondary { color: var(--dark); border-bottom: 1px solid var(--dark); padding: 4px 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
-  .btn-secondary:hover { color: var(--brown); border-color: var(--brown); }
-
-  .hero-image { position: relative; z-index: 2; }
-  .hero-image-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: 2px; box-shadow: 0 40px 80px -30px rgba(62,39,35,0.4); }
-  .hero-image-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(139,69,19,0.2), transparent); }
-  .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.15) saturate(1.1); }
-  .hero-badge { position: absolute; top: -30px; right: -30px; width: 140px; height: 140px; background: var(--brown); color: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1.3; transform: rotate(-15deg); }
-
-  /* SECTION TITLE */
-  .section { padding: 120px 60px; position: relative; }
-  .section-head { text-align: center; margin-bottom: 80px; }
-  .section-head .eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brown); font-size: 18px; display: block; margin-bottom: 16px; }
-  .section-head h2 { font-size: clamp(36px, 4vw, 56px); line-height: 1.1; }
-  .section-head .accent { font-style: italic; color: var(--brown); font-family: 'Cormorant Garamond', serif; }
-
-  /* SERVICES */
-  .services-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .service-card { background: var(--paper); padding: 40px 32px; position: relative; transition: all 0.4s; border: 1px solid transparent; cursor: pointer; }
-  .service-card:hover { transform: translateY(-8px); border-color: var(--brown); background: var(--cream); box-shadow: 0 30px 60px -30px rgba(62,39,35,0.3); }
-  .service-icon { font-size: 40px; margin-bottom: 24px; color: var(--brown); }
-  .service-card h3 { font-size: 26px; margin-bottom: 16px; }
-  .service-card p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
-  .service-price { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brown); font-size: 20px; }
-  .service-num { position: absolute; top: 24px; right: 32px; font-family: 'Playfair Display', serif; font-size: 48px; color: rgba(139,69,19,0.15); font-weight: 300; }
-
-  /* GALLERY */
-  .gallery { background: var(--paper); }
-  .gallery-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .gallery-item { aspect-ratio: 3/4; overflow: hidden; position: relative; cursor: pointer; border-radius: 2px; }
-  .gallery-item:nth-child(2), .gallery-item:nth-child(5) { aspect-ratio: 3/5; margin-top: -40px; }
-  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; filter: sepia(0.15) saturate(1.05); }
-  .gallery-item:hover img { transform: scale(1.08); }
-  .gallery-item::after { content: 'Xem chi tiết'; position: absolute; bottom: 20px; left: 20px; color: var(--cream); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; }
-  .gallery-item:hover::after { opacity: 1; }
-
-  /* ABOUT */
-  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; max-width: 1400px; margin: 0 auto; }
-  .about-img { aspect-ratio: 4/5; overflow: hidden; position: relative; }
-  .about-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2); }
-  .about-img::before { content: ''; position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px; border: 2px solid var(--brown); z-index: -1; }
-  .about-text .eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brown); font-size: 18px; margin-bottom: 16px; }
-  .about-text h2 { font-size: clamp(36px, 4vw, 54px); line-height: 1.1; margin-bottom: 32px; }
-  .about-text p { color: var(--muted); margin-bottom: 20px; font-size: 16px; }
-  .about-signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 32px; color: var(--brown); margin-top: 32px; }
-  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(139,69,19,0.2); }
-  .stat-num { font-family: 'Playfair Display', serif; font-size: 48px; color: var(--brown); line-height: 1; }
-  .stat-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
-
-  /* TESTIMONIALS */
-  .testimonials { background: var(--dark); color: var(--cream); }
-  .testimonials .section-head h2, .testimonials .section-head .accent { color: var(--cream); }
-  .testimonials .section-head .eyebrow { color: var(--peru); }
-  .testimonial-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .testimonial { padding: 32px; border: 1px solid rgba(253,245,230,0.15); }
-  .testimonial-stars { color: var(--peru); margin-bottom: 16px; letter-spacing: 4px; }
-  .testimonial p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.6; margin-bottom: 24px; }
-  .testimonial-author { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--peru); }
-
-  /* CTA */
-  .cta-section { background: var(--paper); text-align: center; padding: 100px 60px; }
-  .cta-section .eyebrow { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--brown); font-size: 20px; margin-bottom: 16px; }
-  .cta-section h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1.1; margin-bottom: 24px; }
-  .cta-section p { color: var(--muted); max-width: 600px; margin: 0 auto 40px; font-size: 17px; }
-
-  /* FOOTER */
-  footer { background: var(--dark); color: var(--cream); padding: 80px 60px 30px; }
-  .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; }
-  .footer-brand h3 { color: var(--cream); font-size: 32px; letter-spacing: 0.1em; margin-bottom: 16px; }
-  .footer-brand p { color: rgba(253,245,230,0.6); max-width: 320px; }
-  .footer-col h4 { color: var(--peru); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; font-family: 'Lato', sans-serif; font-weight: 700; }
-  .footer-col ul { list-style: none; }
-  .footer-col li { margin-bottom: 10px; }
-  .footer-col a { color: rgba(253,245,230,0.7); text-decoration: none; font-size: 14px; transition: color 0.3s; }
-  .footer-col a:hover { color: var(--peru); }
-  .footer-bottom { max-width: 1400px; margin: 60px auto 0; padding-top: 30px; border-top: 1px solid rgba(253,245,230,0.15); text-align: center; color: rgba(253,245,230,0.5); font-size: 13px; }
-
-  /* WhatsApp floating */
-  .wa-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; cursor: pointer; z-index: 99; box-shadow: 0 10px 30px rgba(37,211,102,0.4); transition: transform 0.3s; text-decoration: none; }
-  .wa-float:hover { transform: scale(1.1); }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 100px 24px 40px; gap: 40px; }
-    .section { padding: 80px 24px; }
-    .services-grid { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .about { grid-template-columns: 1fr; gap: 40px; }
-    .testimonial-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-  }
-</style>
-</head>
-<body>
-
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brown:#8B4513;--sienna:#A0522D;--peru:#CD853F;--dark:#3E2723;--cream:#FDF5E6;--paper:#F5EBDC;--text:#2C1810;--muted:#6D4C41}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--cream);background-image:radial-gradient(circle at 20% 30%,rgba(139,69,19,0.04) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(160,82,45,0.05) 0%,transparent 50%);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:400;color:var(--dark);letter-spacing:0.01em}
+.italic{font-family:'Cormorant Garamond',serif;font-style:italic}
+nav{position:fixed;top:0;left:0;right:0;padding:24px 60px;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(253,245,230,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(139,69,19,0.1)}
+.logo{display:flex;align-items:center}
+.logo img{height:56px;width:auto;display:block}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-size:13px;text-transform:uppercase;letter-spacing:0.15em;transition:color 0.3s}
+.nav-links a:hover{color:var(--brown)}
+.lang-switch{display:flex;gap:8px;font-size:12px}
+.lang-switch span{padding:4px 8px;cursor:pointer;opacity:0.6}
+.lang-switch span.active{opacity:1;border-bottom:1px solid var(--brown);color:var(--brown)}
+.hamburger{display:none;width:40px;height:40px;border:none;background:transparent;cursor:pointer;padding:8px;z-index:101}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);margin:5px auto;transition:all 0.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;padding:100px 40px 40px;flex-direction:column;gap:32px}
+.mobile-menu.active{display:flex}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:28px;color:var(--dark);text-decoration:none;border-bottom:1px solid rgba(139,69,19,0.15);padding-bottom:16px}
+.mobile-menu a:hover{color:var(--brown)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:120px 60px 60px;gap:60px;position:relative}
+.hero::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(205,133,63,0.15),transparent 70%);z-index:0}
+.hero-content{position:relative;z-index:2}
+.hero-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--brown);font-size:20px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.hero-tag::before{content:'';width:48px;height:1px;background:var(--brown)}
+.hero h1{font-size:clamp(48px,6vw,84px);line-height:1;margin-bottom:32px;font-weight:400}
+.hero h1 .accent{font-style:italic;color:var(--brown);font-family:'Cormorant Garamond',serif;font-weight:300}
+.hero-sub{font-size:17px;color:var(--muted);margin-bottom:40px;max-width:480px}
+.hero-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--dark);color:var(--cream);padding:18px 40px;border:none;font-family:'Lato',sans-serif;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--brown);transform:translateY(-2px)}
+.btn-secondary{color:var(--dark);border-bottom:1px solid var(--dark);padding:4px 0;font-size:13px;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.btn-secondary:hover{color:var(--brown);border-color:var(--brown)}
+.hero-image{position:relative;z-index:2}
+.hero-image-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;box-shadow:0 40px 80px -30px rgba(62,39,35,0.4)}
+.hero-image-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,69,19,0.2),transparent)}
+.hero-image-wrap img{width:100%;height:100%;object-fit:cover;filter:sepia(0.15) saturate(1.1)}
+.hero-badge{position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:var(--brown);color:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-size:14px;line-height:1.3;transform:rotate(-15deg)}
+.section{padding:120px 60px;position:relative}
+.section-head{text-align:center;margin-bottom:80px}
+.section-head .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--brown);font-size:18px;display:block;margin-bottom:16px}
+.section-head h2{font-size:clamp(36px,4vw,56px);line-height:1.1}
+.section-head .accent{font-style:italic;color:var(--brown);font-family:'Cormorant Garamond',serif}
+.services-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.service-card{background:var(--paper);padding:40px 32px;position:relative;transition:all 0.4s;border:1px solid transparent;cursor:pointer}
+.service-card:hover{transform:translateY(-8px);border-color:var(--brown);background:var(--cream);box-shadow:0 30px 60px -30px rgba(62,39,35,0.3)}
+.service-icon{font-size:40px;margin-bottom:24px;color:var(--brown)}
+.service-card h3{font-size:26px;margin-bottom:16px}
+.service-card p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.service-price{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--brown);font-size:20px}
+.service-num{position:absolute;top:24px;right:32px;font-family:'Playfair Display',serif;font-size:48px;color:rgba(139,69,19,0.15);font-weight:300}
+.gallery{background:var(--paper)}
+.gallery-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery-item{aspect-ratio:3/4;overflow:hidden;position:relative;cursor:pointer;border-radius:2px}
+.gallery-item:nth-child(2),.gallery-item:nth-child(5){aspect-ratio:3/5;margin-top:-40px}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s;filter:sepia(0.15) saturate(1.05)}
+.gallery-item:hover img{transform:scale(1.08)}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center;max-width:1400px;margin:0 auto}
+.about-img{aspect-ratio:4/5;overflow:hidden;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:sepia(0.2)}
+.about-img::before{content:'';position:absolute;top:20px;left:20px;right:-20px;bottom:-20px;border:2px solid var(--brown);z-index:-1}
+.about-text .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--brown);font-size:18px;margin-bottom:16px}
+.about-text h2{font-size:clamp(36px,4vw,54px);line-height:1.1;margin-bottom:32px}
+.about-text p{color:var(--muted);margin-bottom:20px;font-size:16px}
+.about-signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;color:var(--brown);margin-top:32px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(139,69,19,0.2)}
+.stat-num{font-family:'Playfair Display',serif;font-size:48px;color:var(--brown);line-height:1}
+.stat-label{font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.testimonials{background:var(--dark);color:var(--cream)}
+.testimonials .section-head h2,.testimonials .section-head .accent{color:var(--cream)}
+.testimonials .section-head .eyebrow{color:var(--peru)}
+.testimonial-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.testimonial{padding:32px;border:1px solid rgba(253,245,230,0.15)}
+.testimonial-stars{color:var(--peru);margin-bottom:16px;letter-spacing:4px}
+.testimonial p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.6;margin-bottom:24px}
+.testimonial-author{font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--peru)}
+.cta-section{background:var(--paper);text-align:center;padding:100px 60px}
+.cta-section .eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--brown);font-size:20px;margin-bottom:16px}
+.cta-section h2{font-size:clamp(40px,5vw,64px);line-height:1.1;margin-bottom:24px}
+.cta-section p{color:var(--muted);max-width:600px;margin:0 auto 40px;font-size:17px}
+footer{background:var(--dark);color:var(--cream);padding:80px 60px 30px}
+.footer-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px}
+.footer-brand h3{color:var(--cream);font-size:32px;letter-spacing:0.1em;margin-bottom:16px}
+.footer-brand p{color:rgba(253,245,230,0.6);max-width:320px}
+.footer-col h4{color:var(--peru);font-size:13px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:20px;font-family:'Lato',sans-serif;font-weight:700}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{color:rgba(253,245,230,0.7);text-decoration:none;font-size:14px;transition:color 0.3s}
+.footer-col a:hover{color:var(--peru)}
+.footer-bottom{max-width:1400px;margin:60px auto 0;padding-top:30px;border-top:1px solid rgba(253,245,230,0.15);text-align:center;color:rgba(253,245,230,0.5);font-size:13px}
+.wa-float{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;cursor:pointer;z-index:99;box-shadow:0 10px 30px rgba(37,211,102,0.4);transition:transform 0.3s;text-decoration:none}
+.wa-float:hover{transform:scale(1.1)}
+@media(max-width:1024px){nav{padding:20px 32px}.nav-links{gap:24px}.nav-links a{font-size:12px}.hero{padding:110px 32px 40px;gap:40px}.section{padding:90px 32px}.services-grid{grid-template-columns:repeat(2,1fr);gap:24px}.gallery-grid{grid-template-columns:repeat(3,1fr)}.testimonial-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:14px 20px}.nav-links,.lang-switch{display:none}.hamburger{display:block}.logo img{height:44px}.hero{grid-template-columns:1fr;padding:90px 20px 40px;gap:40px}.hero h1{font-size:clamp(38px,10vw,56px);margin-bottom:20px}.hero-tag{font-size:16px;margin-bottom:16px}.hero-tag::before{width:32px}.hero-sub{font-size:15px;margin-bottom:28px}.hero-cta{gap:12px;width:100%}.btn-primary,.btn-secondary{padding:14px 28px;font-size:12px}.btn-primary{flex:1;text-align:center}.hero-badge{width:100px;height:100px;font-size:11px;top:-20px;right:-10px}.section{padding:60px 20px}.section-head{margin-bottom:48px}.section-head h2{font-size:clamp(28px,8vw,40px)}.section-head .eyebrow{font-size:15px}.services-grid{grid-template-columns:1fr;gap:20px}.service-card{padding:32px 24px}.service-card h3{font-size:22px}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}.gallery-item:nth-child(2),.gallery-item:nth-child(5){margin-top:0;aspect-ratio:3/4}.about{grid-template-columns:1fr;gap:40px}.about-img::before{display:none}.about-text h2{font-size:clamp(28px,8vw,40px)}.about-stats{grid-template-columns:1fr 1fr;gap:20px}.stat-num{font-size:36px}.testimonials .section-head h2{font-size:clamp(28px,8vw,40px)}.testimonial-grid{grid-template-columns:1fr;gap:20px}.testimonial{padding:24px}.testimonial p{font-size:17px}.cta-section{padding:70px 20px}.cta-section h2{font-size:clamp(32px,9vw,48px)}.cta-section .hero-cta{flex-direction:column;align-items:stretch}footer{padding:60px 20px 24px}.footer-grid{grid-template-columns:1fr;gap:32px}.wa-float{width:54px;height:54px;bottom:20px;right:20px;font-size:22px}}
+@media(max-width:480px){.hero{padding:80px 16px 30px}.section{padding:50px 16px}.hero h1{font-size:clamp(34px,11vw,48px)}.service-card{padding:24px 20px}.gallery-grid{grid-template-columns:1fr}.about-stats{grid-template-columns:1fr;gap:16px}.mobile-menu a{font-size:22px}}
+</style></head><body>
 <nav>
-  <a href="#" class="logo"><img src="logo_camvan.png" alt="CAMI VAN"></a>
-  <ul class="nav-links">
-    <li><a href="#services">Dịch Vụ</a></li>
-    <li><a href="#gallery">Portfolio</a></li>
-    <li><a href="#about">Về Chúng Tôi</a></li>
-    <li><a href="#testimonials">Đánh Giá</a></li>
-    <li><a href="#contact">Đặt Lịch</a></li>
-  </ul>
-  <div class="lang-switch">
-    <span class="active">VI</span>
-    <span>EN</span>
-    <span>RU</span>
-  </div>
+<a href="#" class="logo"><img src="logo_camvan.png" alt="CAMI VAN"></a>
+<ul class="nav-links">
+<li><a href="#services">Dịch Vụ</a></li>
+<li><a href="#gallery">Portfolio</a></li>
+<li><a href="#about">Về Chúng Tôi</a></li>
+<li><a href="#testimonials">Đánh Giá</a></li>
+<li><a href="#contact">Đặt Lịch</a></li>
+</ul>
+<div class="lang-switch"><span class="active">VI</span><span>EN</span><span>RU</span></div>
+<button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
-
+<div class="mobile-menu">
+<a href="#services">Dịch Vụ</a>
+<a href="#gallery">Portfolio</a>
+<a href="#about">Về Chúng Tôi</a>
+<a href="#testimonials">Đánh Giá</a>
+<a href="#contact">Đặt Lịch</a>
+</div>
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">Est. 2018 — Permanent Makeup Artisan</div>
-    <h1>Nghệ thuật<br><span class="accent">nâng tầm</span><br>sắc đẹp.</h1>
-    <p class="hero-sub">CAMI VAN — studio phun xăm thẩm mỹ cao cấp với tinh thần thủ công. Mỗi nét vẽ là một câu chuyện, mỗi khách hàng là một tác phẩm riêng biệt.</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn-primary">Đặt Lịch Ngay</a>
-      <a href="#gallery" class="btn-secondary">Xem Portfolio →</a>
-    </div>
-  </div>
-  <div class="hero-image">
-    <div class="hero-image-wrap">
-      <img src="https://images.unsplash.com/photo-1583241800698-e8ab01830a07?w=800" alt="PMU Artist at work">
-    </div>
-    <div class="hero-badge">Handcrafted<br>Beauty<br>★</div>
-  </div>
+<div class="hero-content">
+<div class="hero-tag">Est. 2018 — Permanent Makeup Artisan</div>
+<h1>Nghệ thuật<br><span class="accent">nâng tầm</span><br>sắc đẹp.</h1>
+<p class="hero-sub">CAMI VAN — studio phun xăm thẩm mỹ cao cấp với tinh thần thủ công. Mỗi nét vẽ là một câu chuyện, mỗi khách hàng là một tác phẩm riêng biệt.</p>
+<div class="hero-cta">
+<a href="#contact" class="btn-primary">Đặt Lịch Ngay</a>
+<a href="#gallery" class="btn-secondary">Xem Portfolio →</a>
+</div>
+</div>
+<div class="hero-image">
+<div class="hero-image-wrap"><img src="https://images.unsplash.com/photo-1583241800698-e8ab01830a07?w=800" alt=""></div>
+<div class="hero-badge">Handcrafted<br>Beauty<br>★</div>
+</div>
 </section>
-
 <section id="services" class="section">
-  <div class="section-head">
-    <span class="eyebrow">— Dịch vụ của chúng tôi —</span>
-    <h2>Di sản của <span class="accent">nghệ thuật</span></h2>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-num">01</div>
-      <div class="service-icon">✦</div>
-      <h3>Phun Xăm Chân Mày</h3>
-      <p>Microblading, Ombre, Powder Brows. Tạo hình chân mày tự nhiên hoàn hảo từng sợi.</p>
-      <div class="service-price">Từ 3.500.000đ</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">02</div>
-      <div class="service-icon">✦</div>
-      <h3>Phun Xăm Môi</h3>
-      <p>Lip Blush, Aqua Lip. Màu môi tự nhiên bền màu, tôn lên khí chất quyến rũ.</p>
-      <div class="service-price">Từ 3.000.000đ</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">03</div>
-      <div class="service-icon">✦</div>
-      <h3>Phun Xăm Mí Mắt</h3>
-      <p>Eyeliner PMU. Đường kẻ mắt sắc nét tinh tế, phù hợp từng dáng mắt.</p>
-      <div class="service-price">Từ 2.500.000đ</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">04</div>
-      <div class="service-icon">✦</div>
-      <h3>Nối Mi Thẩm Mỹ</h3>
-      <p>Classic, Volume, Mega Volume. Hàng mi dày cong tự nhiên như thật.</p>
-      <div class="service-price">Từ 800.000đ</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">05</div>
-      <div class="service-icon">✦</div>
-      <h3>Nail Art</h3>
-      <p>Thiết kế nail nghệ thuật độc quyền. Mỗi bộ móng là tác phẩm riêng.</p>
-      <div class="service-price">Từ 500.000đ</div>
-    </div>
-    <div class="service-card">
-      <div class="service-num">06</div>
-      <div class="service-icon">✦</div>
-      <h3>Chăm Sóc Da</h3>
-      <p>Facial cao cấp & chăm sóc sau PMU. Làn da khỏe đẹp, bền màu.</p>
-      <div class="service-price">Từ 700.000đ</div>
-    </div>
-  </div>
+<div class="section-head"><span class="eyebrow">— Dịch vụ của chúng tôi —</span><h2>Di sản của <span class="accent">nghệ thuật</span></h2></div>
+<div class="services-grid">
+<div class="service-card"><div class="service-num">01</div><div class="service-icon">✦</div><h3>Phun Xăm Chân Mày</h3><p>Microblading, Ombre, Powder Brows. Tạo hình chân mày tự nhiên hoàn hảo từng sợi.</p><div class="service-price">Từ 3.500.000đ</div></div>
+<div class="service-card"><div class="service-num">02</div><div class="service-icon">✦</div><h3>Phun Xăm Môi</h3><p>Lip Blush, Aqua Lip. Màu môi tự nhiên bền màu, tôn lên khí chất quyến rũ.</p><div class="service-price">Từ 3.000.000đ</div></div>
+<div class="service-card"><div class="service-num">03</div><div class="service-icon">✦</div><h3>Phun Xăm Mí Mắt</h3><p>Eyeliner PMU. Đường kẻ mắt sắc nét tinh tế, phù hợp từng dáng mắt.</p><div class="service-price">Từ 2.500.000đ</div></div>
+<div class="service-card"><div class="service-num">04</div><div class="service-icon">✦</div><h3>Nối Mi Thẩm Mỹ</h3><p>Classic, Volume, Mega Volume. Hàng mi dày cong tự nhiên như thật.</p><div class="service-price">Từ 800.000đ</div></div>
+<div class="service-card"><div class="service-num">05</div><div class="service-icon">✦</div><h3>Nail Art</h3><p>Thiết kế nail nghệ thuật độc quyền. Mỗi bộ móng là tác phẩm riêng.</p><div class="service-price">Từ 500.000đ</div></div>
+<div class="service-card"><div class="service-num">06</div><div class="service-icon">✦</div><h3>Chăm Sóc Da</h3><p>Facial cao cấp & chăm sóc sau PMU. Làn da khỏe đẹp, bền màu.</p><div class="service-price">Từ 700.000đ</div></div>
+</div>
 </section>
-
 <section id="gallery" class="section gallery">
-  <div class="section-head">
-    <span class="eyebrow">— Tác phẩm —</span>
-    <h2>Before <span class="accent">& After</span></h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt=""></div>
-    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500" alt=""></div>
-  </div>
+<div class="section-head"><span class="eyebrow">— Tác phẩm —</span><h2>Before <span class="accent">& After</span></h2></div>
+<div class="gallery-grid">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt=""></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500" alt=""></div>
+</div>
 </section>
-
 <section id="about" class="section">
-  <div class="about">
-    <div class="about-img">
-      <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=800" alt="Cẩm Vân - Founder">
-    </div>
-    <div class="about-text">
-      <div class="eyebrow">— Câu chuyện —</div>
-      <h2>Nghệ nhân <span class="italic" style="color:var(--brown)">Cẩm Vân</span></h2>
-      <p>Với hơn 7 năm trong nghề phun xăm thẩm mỹ, tôi tin rằng mỗi khuôn mặt đều mang một vẻ đẹp riêng biệt đang chờ được đánh thức.</p>
-      <p>CAMI VAN ra đời từ tình yêu với nghề thủ công — nơi mỗi nét vẽ đều được tạo ra bằng tay, bằng tâm huyết, và bằng sự tôn trọng tuyệt đối đối với khách hàng.</p>
-      <div class="about-signature">— Phạm Hoàng Cẩm Vân</div>
-      <div class="about-stats">
-        <div>
-          <div class="stat-num">7+</div>
-          <div class="stat-label">Năm kinh nghiệm</div>
-        </div>
-        <div>
-          <div class="stat-num">2.500+</div>
-          <div class="stat-label">Khách hàng</div>
-        </div>
-        <div>
-          <div class="stat-num">12+</div>
-          <div class="stat-label">Chứng chỉ</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="about">
+<div class="about-img"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=800" alt=""></div>
+<div class="about-text">
+<div class="eyebrow">— Câu chuyện —</div>
+<h2>Nghệ nhân <span class="italic" style="color:var(--brown)">Cẩm Vân</span></h2>
+<p>Với hơn 7 năm trong nghề phun xăm thẩm mỹ, tôi tin rằng mỗi khuôn mặt đều mang một vẻ đẹp riêng biệt đang chờ được đánh thức.</p>
+<p>CAMI VAN ra đời từ tình yêu với nghề thủ công — nơi mỗi nét vẽ đều được tạo ra bằng tay, bằng tâm huyết, và bằng sự tôn trọng tuyệt đối đối với khách hàng.</p>
+<div class="about-signature">— Phạm Hoàng Cẩm Vân</div>
+<div class="about-stats">
+<div><div class="stat-num">7+</div><div class="stat-label">Năm kinh nghiệm</div></div>
+<div><div class="stat-num">2.500+</div><div class="stat-label">Khách hàng</div></div>
+<div><div class="stat-num">12+</div><div class="stat-label">Chứng chỉ</div></div>
+</div>
+</div>
+</div>
 </section>
-
 <section id="testimonials" class="section testimonials">
-  <div class="section-head">
-    <span class="eyebrow">— Lời từ khách hàng —</span>
-    <h2>Câu chuyện của <span class="accent">họ</span></h2>
-  </div>
-  <div class="testimonial-grid">
-    <div class="testimonial">
-      <div class="testimonial-stars">★★★★★</div>
-      <p>"Tôi đã thử nhiều nơi nhưng CAMI VAN là nơi duy nhất làm tôi cảm thấy như một tác phẩm nghệ thuật thực sự. Nét vẽ tự nhiên, bền màu đến tuyệt vời."</p>
-      <div class="testimonial-author">— Minh Anh, Hà Nội</div>
-    </div>
-    <div class="testimonial">
-      <div class="testimonial-stars">★★★★★</div>
-      <p>"Chị Vân có đôi tay phù thủy. Lông mày của tôi thưa và không đều, giờ thì hoàn hảo đến mức bạn bè đều hỏi tôi thẩm mỹ ở đâu."</p>
-      <div class="testimonial-author">— Thu Hà, TP.HCM</div>
-    </div>
-    <div class="testimonial">
-      <div class="testimonial-stars">★★★★★</div>
-      <p>"Không gian studio ấm cúng, quy trình vệ sinh tuyệt vời. Cảm thấy được chăm sóc như khách VIP thực sự. Sẽ quay lại!"</p>
-      <div class="testimonial-author">— Lena K., Moscow</div>
-    </div>
-  </div>
+<div class="section-head"><span class="eyebrow">— Lời từ khách hàng —</span><h2>Câu chuyện của <span class="accent">họ</span></h2></div>
+<div class="testimonial-grid">
+<div class="testimonial"><div class="testimonial-stars">★★★★★</div><p>"Tôi đã thử nhiều nơi nhưng CAMI VAN là nơi duy nhất làm tôi cảm thấy như một tác phẩm nghệ thuật thực sự."</p><div class="testimonial-author">— Minh Anh, Hà Nội</div></div>
+<div class="testimonial"><div class="testimonial-stars">★★★★★</div><p>"Chị Vân có đôi tay phù thủy. Lông mày của tôi thưa và không đều, giờ thì hoàn hảo đến mức bạn bè đều hỏi tôi thẩm mỹ ở đâu."</p><div class="testimonial-author">— Thu Hà, TP.HCM</div></div>
+<div class="testimonial"><div class="testimonial-stars">★★★★★</div><p>"Không gian studio ấm cúng, quy trình vệ sinh tuyệt vời. Cảm thấy được chăm sóc như khách VIP thực sự. Sẽ quay lại!"</p><div class="testimonial-author">— Lena K., Moscow</div></div>
+</div>
 </section>
-
 <section id="contact" class="cta-section">
-  <div class="eyebrow">— Sẵn sàng cho phiên bản đẹp nhất của bạn? —</div>
-  <h2>Đặt lịch <span class="italic" style="color:var(--brown)">tư vấn miễn phí</span></h2>
-  <p>Liên hệ qua WhatsApp / Zalo / Instagram — phản hồi trong 15 phút</p>
-  <div class="hero-cta" style="justify-content: center;">
-    <a href="#" class="btn-primary">WhatsApp ngay</a>
-    <a href="#" class="btn-secondary">Xem Bảng Giá →</a>
-  </div>
+<div class="eyebrow">— Sẵn sàng cho phiên bản đẹp nhất của bạn? —</div>
+<h2>Đặt lịch <span class="italic" style="color:var(--brown)">tư vấn miễn phí</span></h2>
+<p>Liên hệ qua WhatsApp / Zalo / Instagram — phản hồi trong 15 phút</p>
+<div class="hero-cta" style="justify-content:center"><a href="#" class="btn-primary">WhatsApp ngay</a><a href="#" class="btn-secondary">Xem Bảng Giá →</a></div>
 </section>
-
 <footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>CAMI VAN</h3>
-      <p>PMU & Nail Beauty Studio. Nghệ thuật phun xăm thẩm mỹ thủ công cao cấp. Vinh danh vẻ đẹp tự nhiên của bạn.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Dịch vụ</h4>
-      <ul>
-        <li><a href="#">Phun Xăm Chân Mày</a></li>
-        <li><a href="#">Phun Xăm Môi</a></li>
-        <li><a href="#">Phun Xăm Mí Mắt</a></li>
-        <li><a href="#">Nail Art</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Liên kết</h4>
-      <ul>
-        <li><a href="#">Về Chúng Tôi</a></li>
-        <li><a href="#">Portfolio</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">FAQ</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Liên hệ</h4>
-      <ul>
-        <li><a href="#">WhatsApp</a></li>
-        <li><a href="#">Zalo</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Google Maps</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 CAMI VAN PMU & NAIL BEAUTY · Design Concept: Rustic Atelier</div>
+<div class="footer-grid">
+<div class="footer-brand"><h3>CAMI VAN</h3><p>PMU & Nail Beauty Studio. Nghệ thuật phun xăm thẩm mỹ thủ công cao cấp. Vinh danh vẻ đẹp tự nhiên của bạn.</p></div>
+<div class="footer-col"><h4>Dịch vụ</h4><ul><li><a href="#">Phun Xăm Chân Mày</a></li><li><a href="#">Phun Xăm Môi</a></li><li><a href="#">Phun Xăm Mí Mắt</a></li><li><a href="#">Nail Art</a></li></ul></div>
+<div class="footer-col"><h4>Liên kết</h4><ul><li><a href="#">Về Chúng Tôi</a></li><li><a href="#">Portfolio</a></li><li><a href="#">Blog</a></li><li><a href="#">FAQ</a></li></ul></div>
+<div class="footer-col"><h4>Liên hệ</h4><ul><li><a href="#">WhatsApp</a></li><li><a href="#">Zalo</a></li><li><a href="#">Instagram</a></li><li><a href="#">Google Maps</a></li></ul></div>
+</div>
+<div class="footer-bottom">© 2026 CAMI VAN PMU & NAIL BEAUTY · Design Concept: Rustic Atelier</div>
 </footer>
-
 <a href="#" class="wa-float">✆</a>
-
-</body>
-</html>
-                  
+<script>
+const hb=document.querySelector('.hamburger');
+const mm=document.querySelector('.mobile-menu');
+hb?.addEventListener('click',()=>{hb.classList.toggle('active');mm.classList.toggle('active')});
+mm?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hb.classList.remove('active');mm.classList.remove('active')}));
+</script>
+</body></html>
