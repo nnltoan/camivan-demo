@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMI VAN — Modern Bloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --nude: #F5E6E0;
+    --rose: #E0BFB8;
+    --rose-deep: #C99B92;
+    --brown: #8B3A3A;
+    --brown-deep: #5C2424;
+    --cream: #FFF9F5;
+    --text: #3D2828;
+    --muted: #8E6F6F;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; }
+
+  /* NAV */
+  nav { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 16px 32px; display: flex; align-items: center; gap: 32px; z-index: 100; background: rgba(255,249,245,0.9); backdrop-filter: blur(20px); border-radius: 60px; box-shadow: 0 10px 40px rgba(140,58,58,0.08); border: 1px solid rgba(224,191,184,0.3); }
+  .logo { display: flex; align-items: center; }
+  .logo img { height: 48px; width: auto; display: block; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; transition: color 0.3s; font-weight: 500; }
+  .nav-links a:hover { color: var(--brown); }
+  .nav-cta { background: var(--brown); color: var(--cream); padding: 10px 22px; border-radius: 50px; font-size: 13px; font-weight: 500; text-decoration: none; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--brown-deep); transform: translateY(-2px); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding: 140px 80px 60px; gap: 60px; align-items: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, var(--rose) 0%, transparent 70%); opacity: 0.5; filter: blur(40px); }
+  .hero::after { content: ''; position: absolute; bottom: -200px; left: -100px; width: 600px; height: 600px; background: radial-gradient(circle, var(--nude) 0%, transparent 70%); filter: blur(50px); }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(224,191,184,0.3); padding: 10px 20px; border-radius: 50px; font-size: 13px; color: var(--brown); margin-bottom: 32px; font-weight: 500; }
+  .hero-badge .dot { width: 8px; height: 8px; background: var(--brown); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+  .hero h1 { font-size: clamp(52px, 6.5vw, 96px); line-height: 1; margin-bottom: 24px; font-weight: 400; }
+  .hero h1 .italic { font-style: italic; color: var(--brown); font-weight: 300; }
+  .hero-sub { font-size: 18px; color: var(--muted); margin-bottom: 36px; max-width: 460px; }
+  .hero-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--brown); color: var(--cream); padding: 18px 32px; border: none; border-radius: 50px; font-size: 15px; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+  .btn-primary:hover { background: var(--brown-deep); transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(140,58,58,0.5); }
+  .btn-ghost { color: var(--brown); padding: 18px 24px; border-radius: 50px; border: 1px solid var(--rose); font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; background: rgba(224,191,184,0.15); transition: all 0.3s; }
+  .btn-ghost:hover { background: var(--rose); }
+
+  .hero-visual { position: relative; z-index: 2; }
+  .hero-main-img { aspect-ratio: 4/5; border-radius: 30px; overflow: hidden; position: relative; box-shadow: 0 40px 80px -30px rgba(140,58,58,0.3); }
+  .hero-main-img img { width: 100%; height: 100%; object-fit: cover; }
+  .float-card { position: absolute; background: var(--cream); border-radius: 20px; padding: 20px; box-shadow: 0 20px 50px -20px rgba(140,58,58,0.2); display: flex; align-items: center; gap: 12px; }
+  .float-card.c1 { top: 10%; left: -40px; animation: float 4s ease-in-out infinite; }
+  .float-card.c2 { bottom: 15%; right: -40px; animation: float 4s ease-in-out 1.5s infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .float-icon { width: 44px; height: 44px; background: var(--nude); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .float-title { font-weight: 600; font-size: 14px; }
+  .float-sub { font-size: 12px; color: var(--muted); }
+
+  /* MARQUEE BRANDS */
+  .brands { padding: 40px 0; background: var(--nude); overflow: hidden; }
+  .brands-track { display: flex; gap: 60px; animation: scroll 30s linear infinite; white-space: nowrap; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .brand-item { font-family: 'Fraunces', serif; font-style: italic; font-size: 24px; color: var(--brown); opacity: 0.7; }
+  .brand-dot { color: var(--rose-deep); font-size: 20px; }
+
+  /* SERVICES */
+  .section { padding: 120px 80px; position: relative; }
+  .section-head { text-align: center; margin-bottom: 80px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .section-label { display: inline-block; background: var(--nude); color: var(--brown); padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 500; margin-bottom: 20px; }
+  .section-head h2 { font-size: clamp(40px, 5vw, 68px); line-height: 1.05; margin-bottom: 20px; }
+  .section-head h2 .italic { font-style: italic; color: var(--brown); font-weight: 300; }
+  .section-head p { color: var(--muted); font-size: 17px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1400px; margin: 0 auto; }
+  .service-card { background: var(--cream); border: 1px solid var(--nude); border-radius: 30px; padding: 40px 32px; transition: all 0.4s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--nude), var(--rose)); transform: translateX(-100%); transition: transform 0.4s; }
+  .service-card:hover { transform: translateY(-10px); box-shadow: 0 40px 80px -30px rgba(140,58,58,0.2); border-color: var(--rose); }
+  .service-card:hover::before { transform: translateX(0); }
+  .service-icon { width: 64px; height: 64px; background: linear-gradient(135deg, var(--nude), var(--rose)); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; }
+  .service-card h3 { font-size: 24px; margin-bottom: 12px; font-weight: 500; }
+  .service-card p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+  .service-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid var(--nude); }
+  .service-price { font-family: 'Fraunces', serif; font-style: italic; color: var(--brown); font-size: 18px; font-weight: 500; }
+  .service-arrow { width: 36px; height: 36px; border-radius: 50%; background: var(--nude); display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+  .service-card:hover .service-arrow { background: var(--brown); color: var(--cream); transform: rotate(-45deg); }
+
+  /* GALLERY Masonry */
+  .gallery { background: linear-gradient(180deg, var(--cream) 0%, var(--nude) 100%); }
+  .masonry { columns: 4; column-gap: 20px; max-width: 1400px; margin: 0 auto; }
+  .masonry-item { break-inside: avoid; margin-bottom: 20px; border-radius: 24px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.3s; }
+  .masonry-item:hover { transform: scale(1.02); }
+  .masonry-item img { width: 100%; display: block; }
+  .masonry-item::after { content: '♡'; position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,249,245,0.9); display: flex; align-items: center; justify-content: center; color: var(--brown); opacity: 0; transition: opacity 0.3s; }
+  .masonry-item:hover::after { opacity: 1; }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1400px; margin: 0 auto; }
+  .about-img { position: relative; }
+  .about-img img { width: 100%; border-radius: 40px; aspect-ratio: 4/5; object-fit: cover; }
+  .about-img-bg { position: absolute; inset: 20px -20px -20px 20px; background: linear-gradient(135deg, var(--rose), var(--nude)); border-radius: 40px; z-index: -1; }
+  .about-text .section-label { margin-bottom: 20px; }
+  .about-text h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; margin-bottom: 24px; }
+  .about-text h2 .italic { font-style: italic; color: var(--brown); font-weight: 300; }
+  .about-text p { color: var(--muted); margin-bottom: 20px; font-size: 16px; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .feature { padding: 20px; background: var(--nude); border-radius: 20px; }
+  .feature-icon { width: 40px; height: 40px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 20px; }
+  .feature-title { font-weight: 600; margin-bottom: 4px; }
+  .feature-desc { font-size: 13px; color: var(--muted); }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testimonial { background: var(--cream); border: 1px solid var(--nude); border-radius: 30px; padding: 32px; position: relative; }
+  .testimonial::before { content: '"'; position: absolute; top: 10px; right: 24px; font-family: 'Fraunces', serif; font-size: 80px; color: var(--rose); line-height: 1; opacity: 0.4; }
+  .testimonial-stars { color: var(--brown); letter-spacing: 3px; margin-bottom: 16px; }
+  .testimonial p { font-size: 16px; margin-bottom: 24px; line-height: 1.6; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--nude); }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--nude), var(--rose)); display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--brown); }
+  .author-name { font-weight: 600; font-size: 14px; }
+  .author-loc { font-size: 12px; color: var(--muted); }
+
+  /* CTA */
+  .cta { background: linear-gradient(135deg, var(--rose) 0%, var(--nude) 100%); border-radius: 50px; margin: 0 40px; padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: '✿'; position: absolute; top: 40px; left: 60px; font-size: 60px; color: var(--cream); opacity: 0.5; }
+  .cta::after { content: '✿'; position: absolute; bottom: 40px; right: 60px; font-size: 60px; color: var(--cream); opacity: 0.5; }
+  .cta h2 { font-size: clamp(40px, 5.5vw, 72px); line-height: 1.05; margin-bottom: 24px; color: var(--brown-deep); }
+  .cta h2 .italic { font-style: italic; font-weight: 300; }
+  .cta p { color: var(--brown); max-width: 500px; margin: 0 auto 40px; font-size: 17px; }
+
+  /* FOOTER */
+  footer { padding: 100px 80px 40px; background: var(--cream); }
+  .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand h3 { font-family: 'Fraunces', serif; font-size: 32px; color: var(--brown); margin-bottom: 16px; font-weight: 600; }
+  .footer-brand p { color: var(--muted); max-width: 320px; }
+  .footer-brand .socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn { width: 40px; height: 40px; background: var(--nude); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--brown); text-decoration: none; font-size: 16px; transition: all 0.3s; }
+  .social-btn:hover { background: var(--brown); color: var(--cream); transform: translateY(-3px); }
+  .footer-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 20px; color: var(--brown-deep); }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .footer-col a:hover { color: var(--brown); }
+  .footer-bottom { max-width: 1400px; margin: 0 auto; padding-top: 30px; border-top: 1px solid var(--nude); text-align: center; color: var(--muted); font-size: 13px; }
+
+  .wa-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--brown); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cream); cursor: pointer; z-index: 99; box-shadow: 0 15px 40px rgba(140,58,58,0.4); transition: transform 0.3s; text-decoration: none; font-size: 20px; }
+  .wa-float:hover { transform: scale(1.1) rotate(-10deg); }
+
+  @media (max-width: 900px) {
+    nav { padding: 12px 16px; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; gap: 40px; }
+    .section { padding: 80px 24px; }
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .masonry { columns: 2; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about-features { grid-template-columns: 1fr; }
+    .cta { margin: 0 16px; padding: 60px 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><img src="logo_camvan.png" alt="CAMI VAN"></a>
+  <ul class="nav-links">
+    <li><a href="#services">Dịch vụ</a></li>
+    <li><a href="#gallery">Portfolio</a></li>
+    <li><a href="#about">Về tôi</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Đặt Lịch ✨</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Đang nhận booking tháng 5</div>
+    <h1>Mỗi khuôn mặt là<br>một <span class="italic">bông hoa</span><br>riêng biệt.</h1>
+    <p class="hero-sub">CAMI VAN Studio — nơi phun xăm thẩm mỹ trở thành nghệ thuật nâng niu vẻ đẹp tự nhiên. Nhẹ nhàng. Tinh tế. Đẹp như sinh ra đã vậy.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Đặt lịch tư vấn <span>→</span></a>
+      <a href="#gallery" class="btn-ghost">Xem portfolio ♡</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-main-img">
+      <img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=900" alt="">
+    </div>
+    <div class="float-card c1">
+      <div class="float-icon">✦</div>
+      <div>
+        <div class="float-title">2.500+ khách hàng</div>
+        <div class="float-sub">Trong 7 năm</div>
+      </div>
+    </div>
+    <div class="float-card c2">
+      <div class="float-icon">★</div>
+      <div>
+        <div class="float-title">4.9/5 đánh giá</div>
+        <div class="float-sub">Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brands">
+  <div class="brands-track">
+    <span class="brand-item">Microblading</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Lip Blush</span><span class="brand-dot">✿</span>
+    <span class="brand-item">PMU Eyeliner</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Lash Extension</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Nail Art</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Skin Care</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Microblading</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Lip Blush</span><span class="brand-dot">✿</span>
+    <span class="brand-item">PMU Eyeliner</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Lash Extension</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Nail Art</span><span class="brand-dot">✿</span>
+    <span class="brand-item">Skin Care</span><span class="brand-dot">✿</span>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="section-head">
+    <span class="section-label">✿ Dịch vụ</span>
+    <h2>Nâng niu vẻ đẹp<br>theo cách <span class="italic">dịu dàng nhất</span></h2>
+    <p>6 dịch vụ chính — mỗi dịch vụ đều được thiết kế để tôn vinh nét đẹp riêng của bạn</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✿</div>
+      <h3>Microblading Chân Mày</h3>
+      <p>Chân mày tự nhiên từng sợi. Không quá đậm. Không quá nhạt. Đúng chuẩn model.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 3.500.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♡</div>
+      <h3>Lip Blush Môi</h3>
+      <p>Đôi môi căng mọng màu tự nhiên, như vừa ăn berry mọng đỏ. Siêu quyến rũ.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 3.000.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">★</div>
+      <h3>Eyeliner PMU</h3>
+      <p>Đường kẻ mắt mảnh tinh tế. Không cần kẻ mắt mỗi ngày. Mắt luôn có hồn.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 2.500.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3>Nối Mi Thẩm Mỹ</h3>
+      <p>Mi dày dặn cong tự nhiên. Classic, Volume, Hybrid. Giữ form 4-6 tuần.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 800.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❀</div>
+      <h3>Nail Art</h3>
+      <p>Thiết kế nail độc bản. Phong cách tối giản, lãng mạn, bohemian.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 500.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❁</div>
+      <h3>Chăm Sóc Da</h3>
+      <p>Facial cao cấp, chăm sóc sau PMU. Da glow tự nhiên, khỏe mạnh.</p>
+      <div class="service-footer">
+        <span class="service-price">Từ 700.000đ</span>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="section gallery">
+  <div class="section-head">
+    <span class="section-label">♡ Portfolio</span>
+    <h2>Tác phẩm <span class="italic">gần đây</span></h2>
+    <p>Những khoảnh khắc biến hóa mà chị Vân và đội ngũ đã thực hiện</p>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt=""></div>
+    <div class="masonry-item"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500" alt=""></div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="about">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1562887189-e5d078343de4?w=900" alt="">
+      <div class="about-img-bg"></div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">✿ Gặp chị Vân</span>
+      <h2>Xin chào,<br>tôi là <span class="italic">Cẩm Vân</span></h2>
+      <p>Tôi yêu công việc phun xăm thẩm mỹ vì mỗi khuôn mặt phụ nữ đến với tôi đều là một câu chuyện đặc biệt — và nhiệm vụ của tôi là giúp họ cảm thấy đẹp nhất trong chính mình.</p>
+      <p>Sau 7 năm và hơn 2.500 khách hàng, tôi hiểu rằng vẻ đẹp không phải là thay đổi, mà là <em>tôn vinh</em>.</p>
+      <div class="about-features">
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-title">Chứng chỉ quốc tế</div>
+          <div class="feature-desc">IBD, Phibrows, Daria</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-title">Máy móc cao cấp</div>
+          <div class="feature-desc">Nhập khẩu Hàn, Đức</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-title">Mực organic</div>
+          <div class="feature-desc">An toàn 100%</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">✓</div>
+          <div class="feature-title">Bảo hành 2 năm</div>
+          <div class="feature-desc">Miễn phí dặm lại</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="section" style="background: var(--cream);">
+  <div class="section-head">
+    <span class="section-label">★ Reviews</span>
+    <h2>Khách hàng nói<br><span class="italic">gì về chúng tôi</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>Lần đầu đi phun xăm em lo lắm nhưng chị Vân tư vấn siêu tận tâm. Lông mày ra đẹp tự nhiên quá mức tưởng tượng! Cảm ơn chị nhiều.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MA</div>
+        <div>
+          <div class="author-name">Minh Anh</div>
+          <div class="author-loc">Hà Nội</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>Studio sạch sẽ, chị Vân chuyên nghiệp và dễ thương cực. Môi em giờ đẹp như Hàn Quốc luôn. Chắc chắn sẽ giới thiệu cho bạn bè!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">TH</div>
+        <div>
+          <div class="author-name">Thu Hà</div>
+          <div class="author-loc">TP.HCM</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>Amazing service! I flew from Moscow and was not disappointed. Cam Van is a true artist. Will definitely come back next year!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LK</div>
+        <div>
+          <div class="author-name">Lena K.</div>
+          <div class="author-loc">Moscow, Russia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section" style="padding: 60px 40px;">
+  <div class="cta">
+    <h2>Sẵn sàng<br><span class="italic">tỏa sáng?</span></h2>
+    <p>Đặt lịch tư vấn miễn phí — phản hồi trong 15 phút qua WhatsApp / Zalo / Instagram</p>
+    <a href="#" class="btn-primary">Nhắn ngay ♡</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Cami Van ✿</h3>
+      <p>PMU & Nail Beauty Studio. Nơi vẻ đẹp tự nhiên được tôn vinh một cách dịu dàng nhất.</p>
+      <div class="socials">
+        <a href="#" class="social-btn">IG</a>
+        <a href="#" class="social-btn">FB</a>
+        <a href="#" class="social-btn">WA</a>
+        <a href="#" class="social-btn">TT</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Dịch vụ</h4>
+      <ul>
+        <li><a href="#">Chân mày</a></li>
+        <li><a href="#">Môi</a></li>
+        <li><a href="#">Eyeliner</a></li>
+        <li><a href="#">Nail</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#">Về chị Vân</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Zalo</a></li>
+        <li><a href="#">Email</a></li>
+        <li><a href="#">Địa chỉ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CAMI VAN ✿ Design Concept: Modern Bloom</div>
+</footer>
+
+<a href="#" 

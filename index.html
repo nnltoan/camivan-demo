@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMI VAN — 5 UI Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F5F0E8;
+    color: #2A2420;
+    min-height: 100vh;
+    padding: 60px 40px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 60px; }
+  .header .tag { display: inline-block; background: #8B4513; color: #FDF5E6; padding: 6px 16px; border-radius: 30px; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; margin-bottom: 16px; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); line-height: 1.1; margin-bottom: 16px; }
+  .header h1 em { color: #8B4513; font-weight: 600; }
+  .header p { color: #6D4C41; font-size: 17px; max-width: 700px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 32px; }
+  .card { background: #FFFCF7; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px -30px rgba(62,39,35,0.3); transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit; border: 1px solid rgba(139,69,19,0.08); display: flex; flex-direction: column; }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 40px 80px -30px rgba(62,39,35,0.4); }
+  .card-preview { height: 220px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+  .card-num { font-family: 'Playfair Display', serif; font-size: 13px; color: #8B4513; letter-spacing: 0.3em; margin-bottom: 12px; font-weight: 500; }
+  .card h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 12px; line-height: 1.2; }
+  .card p { color: #6D4C41; font-size: 15px; margin-bottom: 20px; flex: 1; }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tag-small { font-size: 11px; padding: 4px 10px; border-radius: 20px; background: #F5EBDC; color: #6D4C41; font-weight: 500; }
+  .card-cta { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid rgba(139,69,19,0.1); }
+  .view-btn { font-size: 13px; color: #8B4513; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Preview styles */
+  .preview-1 { background: linear-gradient(135deg, #8B4513, #CD853F); }
+  .preview-2 { background: linear-gradient(135deg, #F8F4ED 40%, #722F37 40%); }
+  .preview-3 { background: linear-gradient(135deg, #F5E6E0 50%, #E0BFB8 50%); }
+  .preview-4 { background: linear-gradient(135deg, #0D0806 60%, #B08D57 60%); }
+  .preview-5 { background: linear-gradient(135deg, #C65D3A, #A8C3B0); }
+
+  .preview-text { text-align: center; padding: 20px; position: relative; z-index: 2; }
+  .preview-1 .preview-text { color: #FDF5E6; font-family: 'Playfair Display', serif; font-style: italic; }
+  .preview-2 .preview-text { color: #1A1614; }
+  .preview-2 .preview-text strong { color: #722F37; font-style: italic; }
+  .preview-3 .preview-text { color: #3D2828; }
+  .preview-3 .preview-text strong { color: #8B3A3A; }
+  .preview-4 .preview-text { color: #D4AF87; font-family: 'Playfair Display', serif; }
+  .preview-5 .preview-text { color: #FAF3E7; font-family: 'Playfair Display', serif; }
+  .preview-text .big { font-size: 36px; line-height: 1; margin-bottom: 8px; }
+  .preview-text .small { font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.8; }
+
+  .footer { text-align: center; margin-top: 80px; padding-top: 40px; border-top: 1px solid rgba(139,69,19,0.15); color: #6D4C41; font-size: 14px; }
+  .footer strong { color: #8B4513; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <img src="logo_camvan.png" alt="CAMI VAN" style="height: 140px; margin: 0 auto 24px; display: block;">
+    <div class="tag">UI Concepts — Home Page Preview</div>
+    <h1><em>5 Phong Cách Thiết Kế</em></h1>
+    <p>Click vào mỗi thẻ để xem toàn bộ homepage theo concept đó. Mỗi design đại diện cho một hướng thẩm mỹ khác biệt — giúp chị Vân chọn được phong cách phù hợp nhất với CAMI VAN.</p>
+  </div>
+
+  <div class="grid">
+    <a href="01-rustic-atelier.html" class="card" target="_blank">
+      <div class="card-preview preview-1">
+        <div class="preview-text">
+          <div class="big">Rustic Atelier</div>
+          <div class="small">— Artisan Craft —</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">CONCEPT 01</div>
+        <h2>Rustic Atelier</h2>
+        <p>Nâu đỏ rỉ sét thuần chất đúng brief. Artisan handcrafted, texture giấy kraft, typography serif cổ điển. Cảm giác tin cậy nghề thủ công.</p>
+        <div class="tags">
+          <span class="tag-small">Saddle Brown</span>
+          <span class="tag-small">Playfair Display</span>
+          <span class="tag-small">Handcrafted</span>
+          <span class="tag-small">Warm</span>
+        </div>
+        <div class="card-cta">
+          <span class="view-btn">Xem Homepage →</span>
+          <span style="color:#8B4513;">★★★★★</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="02-timeless-luxe.html" class="card" target="_blank">
+      <div class="card-preview preview-2">
+        <div class="preview-text">
+          <div class="big">Timeless <strong><em>Luxe</em></strong></div>
+          <div class="small">— Vogue Editorial —</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">CONCEPT 02</div>
+        <h2>Timeless Luxe</h2>
+        <p>Phong cách tạp chí Vogue cao cấp. Ivory + Burgundy + Champagne Gold. Typography Bodoni editorial. Layout asymmetric rộng rãi, sang trọng quốc tế.</p>
+        <div class="tags">
+          <span class="tag-small">Burgundy</span>
+          <span class="tag-small">Bodoni Serif</span>
+          <span class="tag-small">Editorial</span>
+          <span class="tag-small">International</span>
+        </div>
+        <div class="card-cta">
+          <span class="view-btn">Xem Homepage →</span>
+          <span style="color:#722F37;">⭐ Recommended</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="03-modern-bloom.html" class="card" target="_blank">
+      <div class="card-preview preview-3">
+        <div class="preview-text">
+          <div class="big">Modern <strong>Bloom</strong> ✿</div>
+          <div class="small">— Feminine Minimal —</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">CONCEPT 03</div>
+        <h2>Modern Bloom</h2>
+        <p>Nữ tính hiện đại, nude pink + rose gold. Typography Fraunces mềm mại. Rounded UI, floating cards, micro-animations. Instagram-worthy & Gen Z friendly.</p>
+        <div class="tags">
+          <span class="tag-small">Nude Pink</span>
+          <span class="tag-small">Fraunces</span>
+          <span class="tag-small">Rounded</span>
+          <span class="tag-small">Instagram</span>
+        </div>
+        <div class="card-cta">
+          <span class="view-btn">Xem Homepage →</span>
+          <span style="color:#8B3A3A;">♡ Trendy</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="04-cinematic-allure.html" class="card" target="_blank">
+      <div class="card-preview preview-4">
+        <div class="preview-text">
+          <div class="big">Cinematic <em>Allure</em></div>
+          <div class="small">— Dark Premium —</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">CONCEPT 04</div>
+        <h2>Cinematic Allure</h2>
+        <p>Dark premium luxury. Nền đen sâu + copper gold accents. Full-bleed hero cinematic. Phong cách Tom Ford / Dior perfume commercial. Khác biệt tuyệt đối với spa VN khác.</p>
+        <div class="tags">
+          <span class="tag-small">Dark Mode</span>
+          <span class="tag-small">Copper Gold</span>
+          <span class="tag-small">Cinematic</span>
+          <span class="tag-small">Premium</span>
+        </div>
+        <div class="card-cta">
+          <span class="view-btn">Xem Homepage →</span>
+          <span style="color:#B08D57;">👑 Bold</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="05-warm-boutique.html" class="card" target="_blank">
+      <div class="card-preview preview-5">
+        <div class="preview-text">
+          <div class="big">Warm <em>Boutique</em> ♡</div>
+          <div class="small">— Scrapbook Cozy —</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">CONCEPT 05</div>
+        <h2>Warm Boutique</h2>
+        <p>Scrapbook collage ấm áp, gần gũi như "chị gái thân thiết". Terracotta + Mint + Cream. Handwriting font Caveat, polaroid tilted, washi tape. Fit với thị trường bản địa.</p>
+        <div class="tags">
+          <span class="tag-small">Terracotta</span>
+          <span class="tag-small">Caveat Script</span>
+          <span class="tag-small">Scrapbook</span>
+          <span class="tag-small">Cozy</span>
+        </div>
+        <div class="card-cta">
+          <span class="view-btn">Xem Homepage →</span>
+          <span style="color:#C65D3A;">♡ Local</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="footer">
+    <p><strong>Hướng dẫn:</strong> Click vào từng concept để xem toàn bộ homepage. Mỗi file là 1 bản demo hoàn chỉnh (Hero + Services + Gallery + About + Reviews + Footer).</p>
+    <p style="margin-top: 12px;">Sau khi chị Vân review xong → chọn concept phù hợp → em triển khai thêm các trang con (Services detail, Booking, Blog, FAQ, Contact).</p>
+    <p style="margin-top: 20px; font-size: 12px; opacity: 0.7;">© 2026 CAMI VAN PMU & NA
